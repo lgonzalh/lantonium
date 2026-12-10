@@ -38,10 +38,10 @@
     ],
     "type": "PLATAFORMA · COBROS QR",
     "year": "2026",
-    "status": "En desarrollo",
+    "status": "Desarrollado",
     "summary": "Organiza cobros QR, pedidos y seguimiento de confirmaciones de pago.",
     "description": "Proyecto web y Android para organizar cobros QR con Nequi, Daviplata y Bre-B, con acceso mediante Google y herramientas según el perfil del usuario.",
-    "review": "VeriPago reúne enlaces de pago, pedidos y seguimiento de estados en una experiencia para comercios y compradores. El dinero se transfiere directamente al comercio. La conciliación de notificaciones y la validación integral continúan en desarrollo; no se presenta como una pasarela bancaria ni como un servicio de verificación infalible.",
+    "review": "VeriPago reúne enlaces de pago, pedidos y seguimiento de estados en una experiencia para comercios y compradores. El dinero se transfiere directamente al comercio. La conciliación se apoya en las notificaciones autorizadas del dispositivo y sus resultados deben revisarse según la billetera y la configuración; no se presenta como una pasarela bancaria ni como un servicio de verificación infalible.",
     "features": [
       "Enlaces públicos de pago y pedidos.",
       "Acceso con Google y perfiles de usuario.",

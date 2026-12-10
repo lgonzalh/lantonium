@@ -11,6 +11,6 @@ test('catalog preserves the approved order and real resources for all 15 project
     for (const media of [...project.images, ...project.videos]) assert.ok(fs.existsSync(path.join(root, media.src)), media.src);
     assert.ok(project.features.length > 0);
   }
-  assert.equal(projects[1].status, 'En desarrollo');
+  assert.equal(projects[1].status, 'Desarrollado');
   assert.equal(projects.filter(p => p.id === 'ytclipper').length, 1);
 });

@@ -18,10 +18,10 @@
   "veripago": {
     "name": "VeriPago",
     "type": "PLATFORM · QR PAYMENTS",
-    "status": "In development",
+    "status": "Completed",
     "summary": "Organizes QR payments, orders, and payment confirmation tracking.",
     "description": "A web and Android project for organizing QR payments with Nequi, Daviplata, and Bre-B, with Google sign-in and tools tailored to each user's role.",
-    "review": "VeriPago brings payment links, orders, and status tracking together for merchants and customers. Money is transferred directly to the merchant. Notification reconciliation and end-to-end validation are still in development; VeriPago is not a banking payment gateway or an infallible verification service.",
+    "review": "VeriPago brings payment links, orders, and status tracking together for merchants and customers. Money is transferred directly to the merchant. Reconciliation relies on authorized notifications from the device, and results should be reviewed according to the wallet and configuration; VeriPago is not a banking payment gateway or an infallible verification service.",
     "features": [
       "Public payment links and orders.",
       "Google sign-in and role-based user profiles.",

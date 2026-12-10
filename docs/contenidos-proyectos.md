@@ -26,7 +26,7 @@ Contacto: lantonium@gmail.com
 
 **Descripción:** Proyecto web y Android para organizar cobros QR con Nequi, Daviplata y Bre-B, con acceso mediante Google y herramientas según el perfil del usuario.
 
-**Reseña:** VeriPago reúne enlaces de pago, pedidos y seguimiento de estados en una experiencia para comercios y compradores. El dinero se transfiere directamente al comercio. La conciliación de notificaciones y la validación integral continúan en desarrollo; no se presenta como una pasarela bancaria ni como un servicio de verificación infalible.
+**Reseña:** VeriPago reúne enlaces de pago, pedidos y seguimiento de estados en una experiencia para comercios y compradores. El dinero se transfiere directamente al comercio. La conciliación se apoya en las notificaciones autorizadas del dispositivo y sus resultados deben revisarse según la billetera y la configuración; no se presenta como una pasarela bancaria ni como un servicio de verificación infalible.
 
 **Funcionalidades:**
 
