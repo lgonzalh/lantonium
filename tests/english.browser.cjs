@@ -22,6 +22,7 @@ test('English home localizes project cards, galleries, dialog actions and langua
     assert.equal(await dialog.locator('[data-gallery-platform="mobile"] img').count(), 6);
     assert.doesNotMatch(await dialog.textContent(), /Reseña|Demostraciones en video|Galería ·/);
     assert.equal(await dialog.getByRole('link', {name:/Open application/}).getAttribute('href'), 'https://veripago-9cda6.web.app/VeriPago/');
+    assert.equal(await dialog.getByRole('link', {name:/Download application/}).getAttribute('href'), 'https://firebasestorage.googleapis.com/v0/b/veripago-9cda6.firebasestorage.app/o/veripago-1.0.apk?alt=media&token=2928e8a5-7e2d-4741-969c-8aae44925d9e');
     assert.ok(await dialog.getByRole('link', {name:/Source code on GitHub/}).count());
     await context.close();
   } finally {

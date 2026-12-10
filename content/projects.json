@@ -50,6 +50,7 @@
     ],
     "stack": "Kotlin · Jetpack Compose · Room · Firebase Authentication · Cloud Firestore · Cloud Functions · aplicación web",
     "liveUrl": "https://veripago-9cda6.web.app/VeriPago/",
+    "downloadUrl": "https://firebasestorage.googleapis.com/v0/b/veripago-9cda6.firebasestorage.app/o/veripago-1.0.apk?alt=media&token=2928e8a5-7e2d-4741-969c-8aae44925d9e",
     "github": "https://github.com/lgonzalh/veripago",
     "images": [
       {
