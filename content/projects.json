@@ -49,6 +49,7 @@
       "Aplicación Android con almacenamiento local y sincronización diferida."
     ],
     "stack": "Kotlin · Jetpack Compose · Room · Firebase Authentication · Cloud Firestore · Cloud Functions · aplicación web",
+    "liveUrl": "https://veripago-9cda6.web.app/VeriPago/",
     "github": "https://github.com/lgonzalh/veripago",
     "images": [
       {

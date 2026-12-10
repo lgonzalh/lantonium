@@ -21,6 +21,7 @@ test('English home localizes project cards, galleries, dialog actions and langua
     assert.equal(await dialog.locator('[data-gallery-platform="web"] img').count(), 3);
     assert.equal(await dialog.locator('[data-gallery-platform="mobile"] img').count(), 6);
     assert.doesNotMatch(await dialog.textContent(), /Reseña|Demostraciones en video|Galería ·/);
+    assert.equal(await dialog.getByRole('link', {name:/Open application/}).getAttribute('href'), 'https://veripago-9cda6.web.app/VeriPago/');
     assert.ok(await dialog.getByRole('link', {name:/Source code on GitHub/}).count());
     await context.close();
   } finally {
