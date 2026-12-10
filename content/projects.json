@@ -53,7 +53,7 @@
     "images": [
       {
         "src": "/assets/img/veripago/web/01-inicio.webp",
-      "alt": "VeriPago: página promocional web del proyecto, no es el panel de la aplicación",
+      "alt": "VeriPago: portada actual de la web pública, no es una pantalla del panel de la aplicación",
         "platform": "web"
       },
       {
@@ -61,6 +61,11 @@
       "alt": "VeriPago: sección promocional web sobre las formas de cobro, no es una pantalla del panel",
         "platform": "web"
       },
+    {
+      "src": "/assets/img/veripago/web/03-verificacion-voz.webp",
+      "alt": "VeriPago: sección promocional pública sobre confirmación de pagos y avisos de voz, no es una pantalla del panel",
+      "platform": "web"
+    },
       {
         "src": "/assets/img/veripago/mobile/01-cobrar.webp",
         "alt": "VeriPago Android: cobro rápido con selección de billetera",
@@ -70,6 +75,26 @@
         "src": "/assets/img/veripago/mobile/02-productos.webp",
         "alt": "VeriPago Android: formulario de productos e impuestos",
         "platform": "mobile"
+    },
+    {
+      "src": "/assets/img/veripago/mobile/03-cobro-listo.webp",
+      "alt": "VeriPago Android: pedido preparado con producto, total y medios de cobro",
+      "platform": "mobile"
+    },
+    {
+      "src": "/assets/img/veripago/mobile/04-qr-pago.webp",
+      "alt": "VeriPago Android: QR del pedido en espera de confirmación",
+      "platform": "mobile"
+    },
+    {
+      "src": "/assets/img/veripago/mobile/05-perfil-comercio.webp",
+      "alt": "VeriPago Android: perfil del comercio y gestión de códigos QR",
+      "platform": "mobile"
+    },
+    {
+      "src": "/assets/img/veripago/mobile/06-consola-plataforma.webp",
+      "alt": "VeriPago Android: consola administrativa con indicadores y actividad reciente",
+      "platform": "mobile"
       }
     ],
     "videos": [],

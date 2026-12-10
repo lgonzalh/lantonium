@@ -30,10 +30,15 @@
     ],
     "stack": "Android: Kotlin · Jetpack Compose · Room. Web: Firebase Authentication · Cloud Firestore · Cloud Functions.",
     "imageAlts": [
-      "VeriPago public promotional website; this is not an application dashboard screen.",
+      "VeriPago current public website home; this is not an application dashboard screen.",
       "VeriPago public website section explaining payment options; this is not a dashboard screen.",
+      "VeriPago public website section explaining payment confirmation and voice alerts.",
       "VeriPago Android: quick charge with wallet selection.",
-      "VeriPago Android: product and tax form."
+      "VeriPago Android: product and tax form.",
+      "VeriPago Android: prepared order with a product, total, and payment methods.",
+      "VeriPago Android: order QR code awaiting payment confirmation.",
+      "VeriPago Android: merchant profile and QR code management.",
+      "VeriPago Android: administrative console with metrics and recent activity."
     ]
   },
   "sevetco": {

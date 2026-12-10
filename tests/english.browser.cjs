@@ -18,8 +18,8 @@ test('English home localizes project cards, galleries, dialog actions and langua
     assert.match(await dialog.textContent(), /VeriPago brings payment links/);
     assert.match(await dialog.textContent(), /Gallery · web version/);
     assert.match(await dialog.textContent(), /Gallery · Android app/);
-    assert.equal(await dialog.locator('[data-gallery-platform="web"] img').count(), 2);
-    assert.equal(await dialog.locator('[data-gallery-platform="mobile"] img').count(), 2);
+    assert.equal(await dialog.locator('[data-gallery-platform="web"] img').count(), 3);
+    assert.equal(await dialog.locator('[data-gallery-platform="mobile"] img').count(), 6);
     assert.doesNotMatch(await dialog.textContent(), /Reseña|Demostraciones en video|Galería ·/);
     assert.ok(await dialog.getByRole('link', {name:/Source code on GitHub/}).count());
     await context.close();
