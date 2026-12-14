@@ -99,7 +99,7 @@ function legalHtml(slug, data) {
  const nav = out.match(/<header[\s\S]*?<\/nav>/)[0].replaceAll('href="#','href="/en/#');
  const footer = out.match(/<footer[\s\S]*?<\/footer>/)[0].replaceAll('href="#','href="/en/#').replaceAll('href="/privacy"','href="/en/privacy"').replaceAll('href="/license"','href="/en/license"');
  const content = `<a class="legal-back" href="/en/">← Back to portfolio</a><p class="eyebrow">LANTONIUM · PERSONAL WEBSITE</p><h1>${data.title}</h1><p class="legal-date">Last updated: November 25, 2026</p><p class="legal-intro">${data.intro}</p>${data.sections.map(([title,body])=>`<section><h2>${title}</h2><p>${body}</p></section>`).join('')}`;
- return `<!doctype html><html lang="en">${head}<body class="ai-portfolio legal-page"><a class="skip-link" href="#main-content">Skip to content</a>${nav}<main id="main-content" class="legal-content section-shell">${content}</main>${footer}<script src="/assets/js/portfolio-ai.js?v=12" defer></script></body></html>`;
+ return `<!doctype html><html lang="en">${head}<body class="ai-portfolio legal-page"><a class="skip-link" href="#main-content">Skip to content</a>${nav}<main id="main-content" class="legal-content section-shell">${content}</main>${footer}<script src="/assets/js/portfolio-ai.js?v=13" defer></script></body></html>`;
 }
 for(const [slug,data] of Object.entries(legal)) fs.writeFileSync(path.join(root,'en',`${slug}.html`),legalHtml(slug,data));
 let projectPage = fs.readFileSync(path.join(root,'proyectos.html'),'utf8');

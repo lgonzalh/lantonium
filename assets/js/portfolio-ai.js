@@ -170,6 +170,14 @@
   const previewIndex = document.getElementById('preview-index');
   const previewType = document.getElementById('preview-type');
   const previewTitle = document.getElementById('preview-title');
+  const heroArt = document.getElementById('hero-project-art');
+  const heroImage = document.getElementById('hero-project-image');
+  const heroProjectLabel = document.getElementById('hero-project-label');
+  const heroProjectStatus = document.getElementById('hero-project-status');
+  const heroProjectCounter = document.getElementById('hero-project-counter');
+  const heroProjectFeature = document.getElementById('hero-project-feature');
+  const heroProjectName = document.getElementById('hero-project-name');
+  const heroProjectDescription = document.getElementById('hero-project-description');
   const projectRows = [...document.querySelectorAll('[data-project-row]')];
   const projectFilters = [...document.querySelectorAll('[data-project-filter]')];
   const projectSearch = document.getElementById('portfolio-project-search');
@@ -182,9 +190,23 @@
     projectRows.forEach((item) => item.classList.toggle('is-active', item === row));
     const source = row.dataset.previewSrc;
     const title = row.querySelector('h3')?.textContent.trim();
-    if (previewIndex) previewIndex.textContent = row.dataset.projectIndex || '01';
-    if (previewType) previewType.textContent = row.dataset.projectType || '';
+    const index = row.dataset.projectIndex || '01';
+    const type = row.dataset.projectType || '';
+    const status = row.querySelector('.row-status')?.textContent.trim() || '';
+    if (previewIndex) previewIndex.textContent = index;
+    if (previewType) previewType.textContent = type;
     if (previewTitle && title) previewTitle.textContent = title;
+    if (heroImage && source) {
+      heroImage.setAttribute('src', source);
+      heroImage.alt = row.dataset.previewAlt || title || (isEnglish ? 'Project preview' : 'Vista previa del proyecto');
+    }
+    if (heroProjectLabel) heroProjectLabel.textContent = `${isEnglish ? 'PROJECT' : 'PROYECTO'} · ${index}`;
+    if (heroProjectStatus) heroProjectStatus.textContent = status;
+    if (heroProjectCounter) heroProjectCounter.textContent = `${index} / ${String(projectRows.length).padStart(2, '0')}`;
+    if (heroProjectFeature) heroProjectFeature.textContent = isEnglish ? 'FEATURED' : 'DESTACADO';
+    if (heroProjectName && title) heroProjectName.textContent = title;
+    if (heroProjectDescription) heroProjectDescription.textContent = type;
+    if (heroArt && title) heroArt.setAttribute('aria-label', isEnglish ? `Preview of ${title}, featured project` : `Vista de ${title}, proyecto destacado`);
     previewImage.hidden = !source;
     const placeholder = document.getElementById('preview-placeholder');
     if (placeholder) { placeholder.hidden = Boolean(source); placeholder.textContent = title || ''; }
@@ -247,9 +269,25 @@
     updateProjectList();
   }));
   projectSearch?.addEventListener('input', updateProjectList);
-  updateProjectList();
+  const chooseFeaturedProject = () => {
+    if (!projectRows.length) return null;
+    const storageKey = 'lantonium.featured-project';
+    let previous = '';
+    try { previous = window.localStorage.getItem(storageKey) || ''; } catch {}
+    const candidates = projectRows.filter(row => row.dataset.projectKey !== previous);
+    const pool = candidates.length ? candidates : projectRows;
+    const row = pool[Math.floor(Math.random() * pool.length)];
+    try { if (row) window.localStorage.setItem(storageKey, row.dataset.projectKey || ''); } catch {}
+    return row;
+  };
   const requested = new URLSearchParams(window.location.search).get('proyecto');
   const requestedRow = projectRows.find(row => row.dataset.projectKey === requested);
+  const initialRow = requestedRow || chooseFeaturedProject();
+  if (initialRow) {
+    projectRows.forEach(row => row.classList.toggle('is-active', row === initialRow));
+    setActiveProject(initialRow);
+  }
+  updateProjectList();
   if (requestedRow) { document.getElementById('work')?.scrollIntoView(); openProjectDetails(requestedRow); }
 
   document.addEventListener('keydown', (event) => {

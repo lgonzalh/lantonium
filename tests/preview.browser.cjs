@@ -38,3 +38,76 @@ test('late preview images cannot overwrite the most recently selected project', 
     await site.close();
   }
 });
+
+test('home rotates the featured project on every load and keeps both previews synchronized', async () => {
+  const site = await openSite();
+  try {
+    const page = await site.browser.newPage({ reducedMotion: 'reduce' });
+    const snapshot = async () => {
+      await page.waitForFunction(() => {
+        const row = document.querySelector('.project-row.is-active');
+        return row && document.querySelector('#project-preview-image')?.getAttribute('src') === row.dataset.previewSrc;
+      });
+      return page.evaluate(() => {
+        const row = document.querySelector('.project-row.is-active');
+        const title = row.querySelector('h3').textContent.trim();
+        const text = id => document.getElementById(id)?.textContent.trim();
+        return {
+          key: row.dataset.projectKey,
+          title,
+          index: row.dataset.projectIndex,
+          type: row.dataset.projectType,
+          status: row.querySelector('.row-status').textContent.trim(),
+          source: row.dataset.previewSrc,
+          alt: row.dataset.previewAlt,
+          heroLabel: text('hero-project-label'),
+          heroStatus: text('hero-project-status'),
+          heroCounter: text('hero-project-counter'),
+          heroFeature: text('hero-project-feature'),
+          heroName: text('hero-project-name'),
+          heroDescription: text('hero-project-description'),
+          heroSource: document.getElementById('hero-project-image').getAttribute('src'),
+          heroAlt: document.getElementById('hero-project-image').alt,
+          heroAria: document.getElementById('hero-project-art').getAttribute('aria-label'),
+          previewTitle: text('preview-title'),
+          previewIndex: text('preview-index'),
+          previewType: text('preview-type')
+        };
+      });
+    };
+    const projects = require('../content/projects.json');
+    let previous = null;
+    for (let visit = 0; visit < 4; visit += 1) {
+      if (visit === 0) await page.goto(site.url);
+      else await page.reload();
+      const state = await snapshot();
+      assert.ok(projects.some(project => project.id === state.key));
+      assert.notEqual(state.key, previous, 'reloading should not repeat the previous featured project');
+      assert.equal(state.heroLabel, `PROYECTO · ${state.index}`);
+      assert.equal(state.heroStatus, state.status);
+      assert.equal(state.heroCounter, `${state.index} / 15`);
+      assert.equal(state.heroFeature, 'DESTACADO');
+      assert.equal(state.heroName, state.title);
+      assert.equal(state.heroDescription, state.type);
+      assert.equal(state.heroSource, state.source);
+      assert.equal(state.heroAlt, state.alt);
+      assert.equal(state.heroAria, `Vista de ${state.title}, proyecto destacado`);
+      assert.equal(state.previewTitle, state.title);
+      assert.equal(state.previewIndex, state.index);
+      assert.equal(state.previewType, state.type);
+      previous = state.key;
+    }
+
+    await page.goto(`${site.url}/en/`);
+    const english = await snapshot();
+    assert.notEqual(english.key, previous);
+    assert.equal(english.heroLabel, `PROJECT · ${english.index}`);
+    assert.equal(english.heroFeature, 'FEATURED');
+    assert.equal(english.heroAria, `Preview of ${english.title}, featured project`);
+    assert.equal(english.heroDescription, english.type);
+    assert.equal(english.heroStatus, english.status);
+    assert.equal(english.previewTitle, english.title);
+  } finally {
+    await site.close();
+  }
+});

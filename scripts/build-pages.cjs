@@ -15,7 +15,7 @@ function renderPage(slug, title, description, content) {
   const spanishTarget = slug === 'proyectos' ? '/en/projects' : slug === '404' ? '/en/' : `/en/${slug}`;
   const nav = home.match(/<header[\s\S]*?<\/nav>/)[0].replaceAll('href="#', 'href="/#').replace('href="/en/"', `href="${spanishTarget}"`);
   const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replaceAll('href="#', 'href="/#');
-  return `<!doctype html>\n<html lang="es-CO"><head>${head}</head><body class="ai-portfolio legal-page"><a class="skip-link" href="#main-content">Saltar al contenido</a>${nav}<main id="main-content" class="legal-content section-shell">${content}</main>${footer}<script src="/assets/js/portfolio-ai.js?v=12" defer></script></body></html>\n`;
+  return `<!doctype html>\n<html lang="es-CO"><head>${head}</head><body class="ai-portfolio legal-page"><a class="skip-link" href="#main-content">Saltar al contenido</a>${nav}<main id="main-content" class="legal-content section-shell">${content}</main>${footer}<script src="/assets/js/portfolio-ai.js?v=13" defer></script></body></html>\n`;
 }
 for (const [slug, page] of Object.entries(pages)) {
   const content = `<a class="legal-back" href="/">← Volver al portafolio</a><p class="eyebrow">LANTONIUM · SITIO PERSONAL</p><h1>${escape(page.title)}</h1><p class="legal-date">Última actualización: 25 de noviembre de 2026</p><p class="legal-intro">${escape(page.intro)}</p>${page.sections.map(section => `<section><h2>${escape(section.title)}</h2>${section.html}</section>`).join('\n')}`;
