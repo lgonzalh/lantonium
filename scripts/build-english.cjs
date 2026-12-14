@@ -40,12 +40,12 @@ function page(html, route, title) {
   ['Hola%20Luis%2C%20quiero%20hablar%20sobre%20un%20proyecto.','Hi%20Luis%2C%20I%27d%20like%20to%20discuss%20a%20project.'],['IA / 01','AI / 01'],['Puedes consultar las','You can read the'],['Let’s talk..','Let’s talk']
  ]);
  out = out.replace(/<html lang="es-CO">/, '<html lang="en">');
- out = out.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://lantonium.com${route}">`);
+ out = out.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://lgonzalh.github.io/lantonium${route}">`);
  const localizedTitle = title.startsWith('Luis Gonzalez') ? title : `${title} — Luis Gonzalez`;
  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${localizedTitle}</title>`);
  out = out.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${localizedTitle}">`);
  out = out.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${localizedTitle}">`);
- out = out.replace(/property="og:url" content="[^"]*"/, `property="og:url" content="https://lantonium.com${route}"`);
+ out = out.replace(/property="og:url" content="[^"]*"/, `property="og:url" content="https://lgonzalh.github.io/lantonium${route}"`);
  const englishDescription = 'Luis Gonzalez, software developer in Bogotá, Colombia. Web, mobile, desktop, automation, and applied AI projects.';
  out = out.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${englishDescription}">`);
  out = out.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${englishDescription}">`);
@@ -54,7 +54,7 @@ function page(html, route, title) {
  out = out.replaceAll('href="/?proyecto=', 'href="/en/?proyecto=').replaceAll('href="/privacy"','href="/en/privacy"').replaceAll('href="/license"','href="/en/license"').replaceAll('href="/proyectos"','href="/en/projects"');
  const spanishTargets = {'/en/':'/','/en/privacy':'/privacy','/en/license':'/license','/en/projects':'/proyectos'};
  out = out.replace(/<(?:span|a) class="language-indicator"[\s\S]*?<\/(?:span|a)>/, englishFlag(spanishTargets[route] || '/'));
- out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Luis Gonzalez',jobTitle:'Software Developer',url:'https://lantonium.com/en/',email:'lantonium@gmail.com',address:{'@type':'PostalAddress',addressLocality:'Bogotá',addressCountry:'CO'},sameAs:['https://www.linkedin.com/in/lantonium/','https://github.com/lgonzalh']})}</script>`);
+ out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Luis Gonzalez',jobTitle:'Software Developer',url:'https://lgonzalh.github.io/lantonium/en/',email:'lantonium@gmail.com',address:{'@type':'PostalAddress',addressLocality:'Bogotá',addressCountry:'CO'},sameAs:['https://www.linkedin.com/in/lantonium/','https://github.com/lgonzalh']})}</script>`);
  return out;
 }
 function mediaLabel(text, projectName) {

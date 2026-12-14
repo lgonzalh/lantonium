@@ -4,8 +4,8 @@
 
 Portafolio personal de Luis Gonzalez, desarrollador de software en Bogotá, Colombia. El sitio reúne el perfil profesional, los proyectos, sus fichas, galerías, la política de privacidad y la licencia.
 
-- **Sitio en vivo:** [lantonium.com](https://lantonium.com/)
-- **Versión en inglés:** [lantonium.com/en/](https://lantonium.com/en/)
+- **Sitio en vivo:** [lgonzalh.github.io/lantonium](https://lgonzalh.github.io/lantonium/)
+- **Versión en inglés:** [lgonzalh.github.io/lantonium/en/](https://lgonzalh.github.io/lantonium/en/)
 - **Contacto:** [lantonium@gmail.com](mailto:lantonium@gmail.com)
 
 La interfaz ofrece español latinoamericano e inglés. Usa la bandera de Colombia para cambiar a español y la del Reino Unido para cambiar a inglés. El modo oscuro es el predeterminado; el control de tema permite cambiar entre oscuro y claro.
@@ -63,13 +63,16 @@ El archivo [`LICENSE.md`](LICENSE.md) contiene el aviso general de derechos rese
 ```powershell
 npm ci --ignore-scripts
 npm run build
+npm run build:github-pages
 npm test
 npm run test:browser
 python scripts/seo_audit.py
 npm run preview
 ```
 
-`npm run build` regenera la portada y las páginas en español, y después crea la portada, el catálogo de proyectos y las páginas legales en inglés. `npm run preview` sirve el sitio local en `http://127.0.0.1:4173`, incluidas las rutas limpias, las páginas en inglés, las redirecciones heredadas, los rangos de video y la página 404. La vista previa no publica el sitio.
+`npm run build` regenera la portada y las páginas en español, y después crea la portada, el catálogo de proyectos y las páginas legales en inglés. `npm run build:github-pages` prepara el paquete publicado en `dist/github-pages/`, con las rutas adaptadas al subdirectorio `/lantonium/`. `npm run preview` sirve el sitio local en `http://127.0.0.1:4173`, incluidas las rutas limpias, las páginas en inglés, las redirecciones heredadas, los rangos de video y la página 404. La vista previa no publica el sitio.
+
+El flujo `.github/workflows/deploy-pages.yml` compila, prueba y publica el sitio en GitHub Pages cuando los cambios llegan a `main`. También puede ejecutarse manualmente desde la pestaña Actions del repositorio.
 
 Antes de cada publicación, revisa la compilación y las rutas generadas. Los detalles internos de infraestructura y publicación se mantienen fuera de este archivo.
 
@@ -104,8 +107,8 @@ Edita las fuentes de contenido, ejecuta `npm run build` y revisa el HTML generad
 
 Personal portfolio of Luis Gonzalez, a software developer in Bogotá, Colombia. The site brings together his professional profile, projects, project details, galleries, privacy policy, and license.
 
-- **Live site:** [lantonium.com](https://lantonium.com/)
-- **Spanish version:** [lantonium.com](https://lantonium.com/)
+- **Live site:** [lgonzalh.github.io/lantonium](https://lgonzalh.github.io/lantonium/)
+- **Spanish version:** [lgonzalh.github.io/lantonium](https://lgonzalh.github.io/lantonium/)
 - **Contact:** [lantonium@gmail.com](mailto:lantonium@gmail.com)
 
 The interface is available in Latin American Spanish and English. Use the Colombian flag to switch to Spanish and the United Kingdom flag to switch to English. Dark mode is the default; the theme control switches between dark and light modes.
@@ -163,13 +166,16 @@ The repository’s [`LICENSE.md`](LICENSE.md) contains the general All Rights Re
 ```powershell
 npm ci --ignore-scripts
 npm run build
+npm run build:github-pages
 npm test
 npm run test:browser
 python scripts/seo_audit.py
 npm run preview
 ```
 
-`npm run build` regenerates the Spanish home and content pages, then creates the English home page, project directory, and legal pages. `npm run preview` serves the local site at `http://127.0.0.1:4173`, including clean URLs, English pages, legacy redirects, video byte ranges, and the 404 page. Preview does not publish the site.
+`npm run build` regenerates the Spanish home and content pages, then creates the English home page, project directory, and legal pages. `npm run build:github-pages` prepares the published bundle in `dist/github-pages/`, with paths adapted to the `/lantonium/` project subdirectory. `npm run preview` serves the local site at `http://127.0.0.1:4173`, including clean URLs, English pages, legacy redirects, video byte ranges, and the 404 page. Preview does not publish the site.
+
+The `.github/workflows/deploy-pages.yml` workflow builds, tests, and publishes the site to GitHub Pages when changes reach `main`. It can also be run manually from the repository’s Actions tab.
 
 Review the build and generated routes before each release. Internal infrastructure and release details are intentionally omitted from this file.
 

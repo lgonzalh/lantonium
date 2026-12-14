@@ -10,7 +10,7 @@ El sitio ofrece idioma español latinoamericano e inglés, con cambio mediante b
 
 VeriPago y SEVETCO tienen galerías separadas para web y Android. AppSistemaClientes incluye capturas reales de la interfaz con registros de demostración, además de diagramas que están identificados como tales. La política de privacidad cubre el tratamiento de datos por proyecto, Google Authentication, Firebase y el marco colombiano de protección de datos. La licencia global reserva los derechos y respeta licencias explícitas de proyectos y materiales de terceros.
 
-El sitio está publicado en <https://lantonium.com/>. La versión inglesa está en <https://lantonium.com/en/>. Los cambios se integraron a `main` y las ramas `main` y `developer` quedaron sincronizadas.
+El sitio está publicado en <https://lgonzalh.github.io/lantonium/>. La versión inglesa está en <https://lgonzalh.github.io/lantonium/en/>. Los cambios se integran a `main`, se publican mediante GitHub Pages y las ramas `main` y `developer` se mantienen sincronizadas.
 
 ### Fuentes y mantenimiento
 
@@ -33,7 +33,7 @@ The site supports Latin American Spanish and English, with Colombian and United 
 
 VeriPago and SEVETCO have separate web and Android galleries. AppSistemaClientes includes real interface screenshots populated with demonstration records, plus diagrams labeled as diagrams. The privacy policy covers project data handling, Google Authentication, Firebase, and Colombia’s data protection framework. The general copyright notice reserves rights while respecting explicit project licenses and third-party materials.
 
-The website is live at <https://lantonium.com/>. The English version is at <https://lantonium.com/en/>. The changes have been merged into `main`; `main` and `developer` are synchronized.
+The website is live at <https://lgonzalh.github.io/lantonium/>. The English version is at <https://lgonzalh.github.io/lantonium/en/>. Changes are merged into `main`, deployed with GitHub Pages, and `main` and `developer` are kept synchronized.
 
 ### Sources and maintenance
 

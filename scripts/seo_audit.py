@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP = ROOT / "sitemap.xml"
-OFFICIAL_ORIGIN = "https://lantonium.com"
+OFFICIAL_ORIGIN = "https://lgonzalh.github.io/lantonium"
 
 NOINDEX_ALLOWED = {"404.html"}
 

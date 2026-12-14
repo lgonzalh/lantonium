@@ -6,12 +6,12 @@ const pages = JSON.parse(fs.readFileSync(path.join(root, 'content/pages.json'), 
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 function renderPage(slug, title, description, content) {
   let head = home.match(/<head>([\s\S]*?)<\/head>/)[1];
-  head = head.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,url:`https://lantonium.com/${slug}`,description,inLanguage:'es-CO',author:{'@type':'Person',name:'Luis Gonzalez'}})}</script>`);
+  head = head.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,url:`https://lgonzalh.github.io/lantonium/${slug}`,description,inLanguage:'es-CO',author:{'@type':'Person',name:'Luis Gonzalez'}})}</script>`);
   head = head.replace(/<title>.*?<\/title>/, `<title>${escape(title)} — Luis Gonzalez</title>`);
   head = head.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, `$1${escape(description)}`);
   head = head.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${escape(title)} — Luis Gonzalez`);
   head = head.replace('property="og:type" content="profile"','property="og:type" content="website"');
-  head = head.replaceAll('href="https://lantonium.com/"',`href="https://lantonium.com/${slug}"`).replace('property="og:url" content="https://lantonium.com/"',`property="og:url" content="https://lantonium.com/${slug}"`);
+  head = head.replaceAll('href="https://lgonzalh.github.io/lantonium/"',`href="https://lgonzalh.github.io/lantonium/${slug}"`).replace('property="og:url" content="https://lgonzalh.github.io/lantonium/"',`property="og:url" content="https://lgonzalh.github.io/lantonium/${slug}"`);
   const spanishTarget = slug === 'proyectos' ? '/en/projects' : slug === '404' ? '/en/' : `/en/${slug}`;
   const nav = home.match(/<header[\s\S]*?<\/nav>/)[0].replaceAll('href="#', 'href="/#').replace('href="/en/"', `href="${spanishTarget}"`);
   const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replaceAll('href="#', 'href="/#');

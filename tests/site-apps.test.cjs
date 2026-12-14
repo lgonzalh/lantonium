@@ -23,7 +23,7 @@ test('one public site retains legacy routes and resolves every public local reso
     }
     for(const m of html.matchAll(/<img\b[^>]*>/g)) assert.match(m[0], /alt="[^"]*"/);
   }
-  assert.match(read('robots.txt'), /https:\/\/lantonium.com\/sitemap.xml/);
+  assert.match(read('robots.txt'), /https:\/\/lgonzalh\.github\.io\/lantonium\/sitemap\.xml/);
   assert.doesNotMatch(read('sitemap.xml'), /PortfolioLuisGonzalez|apps\.html|web\.app/);
   assert.ok(config.ignore.includes('content/**'));
 });
