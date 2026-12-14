@@ -19,7 +19,10 @@ test('late preview images cannot overwrite the most recently selected project', 
       await slowGate;
       await route.continue();
     });
-    await page.goto(site.url);
+    // Force the random initial feature to choose SEVETCO, whose image is gated
+    // above. DOM readiness must not wait for that intentionally blocked request.
+    await page.addInitScript(() => { Math.random = () => 2 / 15; });
+    await page.goto(site.url, { waitUntil: 'domcontentloaded' });
     await page.locator('[data-project-key="sevetco"]').dispatchEvent('pointerenter');
     await slowRequested;
     await page.locator('[data-project-key="pixelados"]').dispatchEvent('pointerenter');
