@@ -11,7 +11,8 @@ test('the unified home presents the approved profile, catalog and dark default',
   assert.deepEqual(JSON.parse(html.match(/id="project-catalog" type="application\/json">([\s\S]*?)<\/script>/)[1]), projects);
   assert.match(html, /const defaultTheme = 'dark'/);
   assert.doesNotMatch(html, /prefers-color-scheme|lgonzalh@outlook|googletagmanager/);
-  assert.match(html, /estudiante de Ingeniería de Software/);
+  assert.match(html, /estudiante de último semestre de Ingeniería de Software/);
+  assert.match(read('en/index.html'), /final-semester Software Engineering student at Politécnico Grancolombiano/);
   assert.match(html, /tecnólogo en Análisis y Desarrollo de Software del SENA/);
   assert.match(html, /lantonium@gmail.com/);
   assert.match(html, /id="theme-toggle"/);
