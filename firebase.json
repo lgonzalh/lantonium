@@ -22,6 +22,7 @@
       "README.md",
       "opencode.json",
       "docs/**",
+      "dist/**",
       "graft/**",
       "scripts/**",
       "tests/**",

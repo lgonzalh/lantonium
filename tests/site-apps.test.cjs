@@ -26,4 +26,5 @@ test('one public site retains legacy routes and resolves every public local reso
   assert.match(read('robots.txt'), /https:\/\/lgonzalh\.github\.io\/lantonium\/sitemap\.xml/);
   assert.doesNotMatch(read('sitemap.xml'), /PortfolioLuisGonzalez|apps\.html|web\.app/);
   assert.ok(config.ignore.includes('content/**'));
+  assert.ok(config.ignore.includes('dist/**'));
 });
